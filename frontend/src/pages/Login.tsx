@@ -1,5 +1,4 @@
 import { useState, FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import toast from 'react-hot-toast'
 
@@ -14,14 +13,13 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const { login } = useAuth()
-  const navigate = useNavigate()
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setLoading(true)
     try {
       await login(email, password)
-      navigate('/dashboard')
+      // PublicRoute se encarga de redirigir cuando user cambia
     } catch {
       toast.error('Credenciales incorrectas')
     } finally {

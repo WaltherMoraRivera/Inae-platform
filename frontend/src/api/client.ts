@@ -13,10 +13,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401) {
+    // Solo limpiar sesión en 401 si NO es la ruta de login (evita loops)
+    if (err.response?.status === 401 && !err.config?.url?.includes('/auth/')) {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
-      window.location.href = '/login'
+      // Navegación suave sin recargar la página
+      window.dispatchEvent(new CustomEvent('auth:logout'))
     }
     return Promise.reject(err)
   }

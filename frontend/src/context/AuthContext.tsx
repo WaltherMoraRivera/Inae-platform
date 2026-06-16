@@ -33,6 +33,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(JSON.parse(savedUser))
     }
     setIsLoading(false)
+
+    // Escucha el evento de logout forzado por el interceptor de axios (token inválido/expirado)
+    const handleForceLogout = () => {
+      setToken(null)
+      setUser(null)
+    }
+    window.addEventListener('auth:logout', handleForceLogout)
+    return () => window.removeEventListener('auth:logout', handleForceLogout)
   }, [])
 
   const login = async (email: string, password: string) => {

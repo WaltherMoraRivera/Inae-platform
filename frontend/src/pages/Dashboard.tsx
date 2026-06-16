@@ -30,7 +30,7 @@ export default function Dashboard() {
       try {
         const [emotRes, agendaRes] = await Promise.all([
           api.get('/emotional/my').catch(() => ({ data: [] })),
-          api.get('/agenda').catch(() => ({ data: [] })),
+          api.get('/agenda/').catch(() => ({ data: [] })),
         ])
 
         const emociones = emotRes.data
@@ -41,7 +41,7 @@ export default function Dashboard() {
         if (user?.role !== 'estudiante') {
           const [sesRes, alertRes] = await Promise.all([
             api.get('/mentors/sessions/my').catch(() => ({ data: [] })),
-            api.get('/alerts').catch(() => ({ data: [] })),
+            api.get('/alerts/').catch(() => ({ data: [] })),
           ])
           sesiones = sesRes.data.length
           alertas = alertRes.data.filter((a: { resuelta: boolean }) => !a.resuelta).length

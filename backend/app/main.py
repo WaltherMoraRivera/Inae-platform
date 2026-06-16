@@ -11,6 +11,7 @@ app = FastAPI(
     title="INAE Platform API",
     description="Plataforma de bienestar estudiantil INACAP",
     version="1.0.0",
+    redirect_slashes=False,
 )
 
 app.add_middleware(
