@@ -26,7 +26,7 @@ def register(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
 
-    token = create_access_token({"sub": user.id})
+    token = create_access_token({"sub": str(user.id)})
     return {"access_token": token, "token_type": "bearer", "user": user}
 
 
@@ -38,5 +38,5 @@ def login(credentials: schemas.UserLogin, db: Session = Depends(get_db)):
     if not user.activo:
         raise HTTPException(status_code=403, detail="Cuenta desactivada")
 
-    token = create_access_token({"sub": user.id})
+    token = create_access_token({"sub": str(user.id)})
     return {"access_token": token, "token_type": "bearer", "user": user}
